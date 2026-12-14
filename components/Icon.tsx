@@ -98,7 +98,7 @@ export function SocialIcon({ name, className = "size-5" }: { name: string; class
   };
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d={d[name] ?? ""} />
+      <path fillRule="evenodd" d={d[name] ?? ""} />
     </svg>
   );
 }

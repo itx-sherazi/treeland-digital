@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { images } from "@/lib/images";
 import { Icon, type IconName } from "./Icon";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -14,6 +16,15 @@ const steps: { icon: IconName; title: string; text: string }[] = [
 export function Process() {
   return (
     <section id="process" className="relative isolate overflow-hidden bg-brand-900 py-20 text-white sm:py-28">
+      <Image
+        src={images.processBg.src}
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover opacity-25"
+        aria-hidden="true"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-900 via-brand-900/85 to-brand-900" aria-hidden="true" />
       <div className="absolute inset-0 -z-10 bg-grid-dark mask-fade" aria-hidden="true" />
       <div className="absolute -left-40 top-10 -z-10 size-[30rem] rounded-full bg-brand-500/25 blur-3xl animate-blob" aria-hidden="true" />
       <div className="absolute -right-40 bottom-0 -z-10 size-[28rem] rounded-full bg-gold-500/15 blur-3xl animate-blob [animation-delay:-8s]" aria-hidden="true" />

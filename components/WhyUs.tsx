@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { images } from "@/lib/images";
 import { Icon, type IconName } from "./Icon";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -37,8 +39,15 @@ export function WhyUs() {
           {reasons.map((r, i) => (
             <Reveal key={r.title} delay={(i % 4) * 80} variant="zoom" className={`h-full ${r.span ?? ""}`}>
               {r.featured ? (
-                <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-brand-800 via-brand-700 to-brand-900 p-7 text-white sm:p-9">
-                  <div className="absolute inset-0 bg-grid-dark opacity-60" aria-hidden="true" />
+                <div className="group relative flex h-full min-h-[26rem] flex-col justify-between overflow-hidden rounded-3xl bg-brand-900 p-7 text-white sm:p-9">
+                  <Image
+                    src={images.whyFeatured.src}
+                    alt={images.whyFeatured.alt}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-[1.5s] group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-brand-950/95 via-brand-900/80 to-brand-800/60" aria-hidden="true" />
                   <div className="absolute -bottom-20 -right-20 size-72 rounded-full bg-gold-400/25 blur-3xl transition-transform duration-700 group-hover:scale-125" aria-hidden="true" />
                   <div className="relative">
                     <span className="grid size-14 place-items-center rounded-2xl bg-white/10 text-gold-300 ring-1 ring-white/15">

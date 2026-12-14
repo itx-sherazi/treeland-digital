@@ -1,4 +1,13 @@
+import Image from "next/image";
+import { images, type SiteImage } from "@/lib/images";
 import { serviceGroups } from "@/lib/services";
+
+const groupImages: Record<string, SiteImage> = {
+  build: images.svcBuild,
+  software: images.svcEngineer,
+  grow: images.svcGrow,
+  innovate: images.svcInnovate,
+};
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -41,7 +50,21 @@ export function Services() {
                 <p className="font-display text-sm font-bold tracking-widest text-gold-500">{group.label}</p>
                 <h3 className="mt-3 font-display text-2xl font-extrabold text-brand-900 sm:text-3xl">{group.title}</h3>
                 <p className="mt-3 max-w-sm text-muted">{group.blurb}</p>
-                <div className="mt-6 hidden h-1 w-24 rounded-full bg-gradient-to-r from-brand-500 to-gold-400 lg:block" />
+                <figure className="group relative mt-6 overflow-hidden rounded-3xl shadow-[0_24px_50px_-24px_rgb(6_58_50/0.45)]">
+                  <Image
+                    src={groupImages[group.id].src}
+                    alt={groupImages[group.id].alt}
+                    width={groupImages[group.id].width}
+                    height={groupImages[group.id].height}
+                    sizes="(min-width: 1024px) 360px, 100vw"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-110 lg:aspect-[4/3]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/20 to-transparent" />
+                  <figcaption className="absolute inset-x-0 bottom-0 p-5">
+                    <p className="font-display text-base font-bold text-white">{groupImages[group.id].title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/75">{groupImages[group.id].description}</p>
+                  </figcaption>
+                </figure>
               </Reveal>
 
               <div className="grid gap-5 sm:grid-cols-2">

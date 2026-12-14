@@ -8,6 +8,7 @@ import { Industries } from "@/components/Industries";
 import { Portfolio } from "@/components/Portfolio";
 import { Process } from "@/components/Process";
 import { Services } from "@/components/Services";
+import { Showcase } from "@/components/Showcase";
 import { Technologies } from "@/components/Technologies";
 import { Testimonials } from "@/components/Testimonials";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -30,6 +31,7 @@ export default function Home() {
         <WhyUs />
         <Process />
         <Technologies />
+        <Showcase />
         <Portfolio />
         <Industries />
         <Testimonials />

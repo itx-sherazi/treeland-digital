@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { images } from "@/lib/images";
 import { Icon, type IconName } from "./Icon";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -48,16 +50,32 @@ export function About() {
 
         {/* Visual: three interlocking pillars */}
         <div className="relative mx-auto w-full max-w-lg">
-          <div className="absolute left-1/2 top-1/2 size-[22rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-brand-200 animate-spin-slow" aria-hidden="true" />
-          <div className="relative grid gap-5">
+          <Reveal variant="zoom">
+            <figure className="group relative overflow-hidden rounded-[2rem] shadow-[0_30px_70px_-25px_rgb(6_58_50/0.5)]">
+              <Image
+                src={images.about.src}
+                alt={images.about.alt}
+                width={images.about.width}
+                height={images.about.height}
+                sizes="(min-width: 1024px) 512px, 100vw"
+                className="aspect-[4/3] w-full object-cover transition-transform duration-[1.5s] group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-brand-950/90 via-brand-950/20 to-transparent" />
+              <figcaption className="absolute inset-x-0 top-0 p-6">
+                <p className="font-display text-xl font-bold text-white">{images.about.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-white/75">{images.about.description}</p>
+              </figcaption>
+            </figure>
+          </Reveal>
+          <div className="relative -mt-6 grid gap-4 px-3 sm:px-6">
             {pillars.map((p, i) => (
               <Reveal
                 key={p.title}
                 variant="right"
                 delay={i * 140}
-                className={i === 1 ? "sm:ml-16" : i === 2 ? "sm:ml-8" : ""}
+                className={i === 1 ? "sm:ml-10" : i === 2 ? "sm:ml-5" : ""}
               >
-                <div className="group flex items-center gap-5 rounded-3xl border border-brand-100 bg-white/90 p-5 shadow-[0_20px_50px_-25px_rgb(6_58_50/0.35)] backdrop-blur transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-20px_rgb(6_58_50/0.4)] sm:p-6">
+                <div className="group flex items-center gap-5 rounded-3xl border border-brand-100 bg-white/95 p-4 shadow-[0_20px_50px_-25px_rgb(6_58_50/0.35)] backdrop-blur transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-20px_rgb(6_58_50/0.4)] sm:p-6">
                   <span
                     className={`grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${p.tone} text-white shadow-lg transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105`}
                   >
